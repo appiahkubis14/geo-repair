@@ -1,0 +1,91 @@
+[build-system]
+requires = ["setuptools>=68", "wheel"]
+build-backend = "setuptools.backends.legacy:build"
+
+[project]
+name = "geo-repair"
+version = "1.0.0"
+description = "Automatic detection and repair of common geospatial data issues"
+readme = "README.md"
+license = {file = "LICENSE"}
+authors = [{name = "geo-repair contributors"}]
+requires-python = ">=3.9"
+keywords = ["geospatial", "gis", "repair", "shapefile", "raster", "geometry", "crs"]
+classifiers = [
+  "Development Status :: 5 - Production/Stable",
+  "Intended Audience :: Developers",
+  "Intended Audience :: Science/Research",
+  "License :: OSI Approved :: MIT License",
+  "Operating System :: OS Independent",
+  "Programming Language :: Python :: 3",
+  "Programming Language :: Python :: 3.9",
+  "Programming Language :: Python :: 3.10",
+  "Programming Language :: Python :: 3.11",
+  "Programming Language :: Python :: 3.12",
+  "Topic :: Scientific/Engineering :: GIS",
+]
+
+dependencies = [
+  "shapely>=2.0",
+  "geopandas>=0.14",
+  "pyproj>=3.5",
+  "rasterio>=1.3",
+  "numpy>=1.24",
+  "click>=8.1",
+  "rich>=13.0",
+  "pydantic>=2.0",
+  "scipy>=1.11",
+]
+
+[project.optional-dependencies]
+cv = ["opencv-python>=4.8"]
+dev = [
+  "pytest>=7.4",
+  "pytest-cov>=4.1",
+  "pytest-mock>=3.12",
+  "ruff>=0.1",
+  "mypy>=1.6",
+  "pre-commit>=3.5",
+  "fiona>=1.9",
+]
+all = ["geo-repair[cv,dev]"]
+
+[project.scripts]
+geo-repair = "geo_repair.cli:main"
+
+[project.entry-points."geo_repair.plugins"]
+# Built-in plugins are registered programmatically
+
+[project.urls]
+Homepage = "https://github.com/yourusername/geo-repair"
+Documentation = "https://geo-repair.readthedocs.io"
+Repository = "https://github.com/yourusername/geo-repair"
+Issues = "https://github.com/yourusername/geo-repair/issues"
+
+[tool.setuptools.packages.find]
+where = ["."]
+include = ["geo_repair*"]
+
+[tool.ruff]
+line-length = 99
+target-version = "py39"
+select = ["E", "F", "W", "I", "UP", "B", "C4"]
+ignore = ["E501"]
+
+[tool.mypy]
+python_version = "3.9"
+strict = false
+ignore_missing_imports = true
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+addopts = "-v --tb=short"
+filterwarnings = ["ignore::DeprecationWarning"]
+
+[tool.coverage.run]
+source = ["geo_repair"]
+omit = ["tests/*"]
+
+[tool.coverage.report]
+fail_under = 80
+show_missing = true

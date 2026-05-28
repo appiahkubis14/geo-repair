@@ -1,0 +1,11 @@
+site_name: geo-repair
+site_description: "Automatic detection and repair of geospatial data issues"
+repo_url: https://github.com/yourusername/geo-repair
+theme:
+  name: material
+  palette:
+    primary: teal
+nav:
+  - Home: index.md
+  - Repair Guide: repair-guide.md
+  - Plugin Development: plugin-development.md
